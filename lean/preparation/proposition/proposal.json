@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $\\varphi_1=\\varphi$ for Euler's totient function and $\\varphi_{k+1}=\\varphi\\circ\\varphi_k$. The iteration count is $f(n)=\\min\\{k\\ge 1:\\varphi_k(n)=1\\}$.",
+      "id": "iteration",
+      "lean_fragment": "noncomputable def e408TotientHeight (n : ℕ) : ℕ :=\n  sInf {k : ℕ | 1 ≤ k ∧ Nat.totient^[k] n = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 2$, let $f(n)$ be the number of iterations of Euler's totient function needed to reach one, and put $g(n)=f(n)/\\log n$.",
+      "id": "normalization",
+      "lean_fragment": "(e408TotientHeight n : ℝ) / Real.log n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is there a nondecreasing function $F\\colon\\mathbb{R}\\to\\mathbb{R}$ with limits zero at $-\\infty$ and one at $+\\infty$",
+      "id": "distribution",
+      "lean_fragment": "∃ F : ℝ → ℝ,\n    Monotone F ∧ Tendsto F atBot (𝓝 0) ∧ Tendsto F atTop (𝓝 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对 $F$ 的每个连续点 $t$，集合 $\\{n\\ge 2:g(n)\\le t\\}$ 的自然密度都等于 $F(t)$",
+      "id": "continuity",
+      "lean_fragment": "∀ t : ℝ, ContinuousAt F t →\n        e408HasNaturalDensity {n : ℕ | (e408TotientHeight n : ℝ) / Real.log n ≤ t} (F t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $A$ has natural density $d$ if $\\#\\{n\\in A:n<N\\}/N\\to d$ as the positive integer $N$ tends to infinity.",
+      "id": "density",
+      "lean_fragment": "def e408HasNaturalDensity (S : Set ℕ) (a : ℝ) : Prop :=\n  Tendsto (fun N : ℕ => ((S ∩ Set.Iio N).ncard : ℝ) / (Set.Iio N).ncard) atTop (𝓝 a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assigning values to the ratio at $0$ and $1$ leaves all natural densities unchanged.",
+      "id": "finite-boundary",
+      "lean_fragment": "{n : ℕ | (e408TotientHeight n : ℝ) / Real.log n ≤ t}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-123deedc8240eeda3ed1a2149d0cab0888e6c19a",
+  "reading": {
+    "en": {
+      "contribution": "This entry expresses the existence of a limiting law as a closed Lean proposition. It uses natural densities of sublevel sets at the continuity points of a distribution function.",
+      "credit": "Erdős and Subbarao printed the question in 1972. Erdős and Graham attributed it to Erdős in 1980. Erdős, Granville, Pomerance and Spiro obtained a conditional answer in 1990. Plasma AI later gave an unconditional formal solution.",
+      "motivation": "Dividing the totient iteration count by the logarithm puts the counts for large integers on a common scale. Erdős asked whether the resulting ratios have a limiting law.",
+      "statement": "For each integer $n\\ge 2$, let $f(n)$ be the number of iterations of Euler's totient function needed to reach one, and put $g(n)=f(n)/\\log n$. Does $g$ have a limiting distribution with respect to natural density? More precisely, is there a nondecreasing function $F\\colon\\mathbb{R}\\to\\mathbb{R}$ with limits zero at $-\\infty$ and one at $+\\infty$ such that for every real continuity point $t$ of $F$ the set $\\{n\\ge 2:g(n)\\le t\\}$ has natural density $F(t)$?",
+      "title": "Limiting distribution of normalized iterated totient heights"
+    },
+    "zh": {
+      "contribution": "本站将极限分布的存在性写成闭合的 Lean 命题，用分布函数连续点处的下水平集自然密度刻画它。",
+      "credit": "埃尔德什与苏巴拉奥在 1972 年刊出了这个问题。埃尔德什与格雷厄姆在 1980 年将它归于埃尔德什。埃尔德什、格兰维尔、波默兰斯与斯皮罗于 1990 年给出有条件的答案，Plasma AI 后来给出无条件的形式化解答。",
+      "motivation": "用自然对数除欧拉函数的迭代次数，可以在同一尺度上比较大整数的迭代高度。埃尔德什问这个比值是否有极限分布。",
+      "statement": "对每个整数 $n\\ge 2$，令 $f(n)$ 为反复施用欧拉函数直到达到一所需的次数，并令 $g(n)=f(n)/\\log n$。问 $g$ 是否具有关于自然密度的极限分布。具体来说，是否存在非降函数 $F\\colon\\mathbb{R}\\to\\mathbb{R}$，在 $-\\infty$ 处的极限为零，在 $+\\infty$ 处的极限为一，并且对 $F$ 的每个连续点 $t$，集合 $\\{n\\ge 2:g(n)\\le t\\}$ 的自然密度都等于 $F(t)$？",
+      "title": "归一化欧拉函数迭代次数的极限分布"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-033752-287F-LimitingDistributionOfNormalizedIteratedTotientHeights",
+  "review_scope": {
+    "boundary_cases": "φ(1)=1，正下标约定给出 f(1)=1。Lean 以空集合的自然数下确界处理 f(0)。两个对数为零的输入至多改变两个成员，密度极限不变。跳跃点的下水平集无密度要求。",
+    "correspondence": {
+      "conclusion": "存在一个非降实函数，在负无穷趋于零，在正无穷趋于一，并在每个连续点给出归一化高度下水平集的自然密度。",
+      "correspondence": "对每个阈值，两侧的下水平集最多差零和一，截点以下的计数比例差至多为 2/N。非降函数取右极限后具有同样的连续点和同样的连续点函数值，故与通常的右连续分布函数表述等价。",
+      "definitions": "将第一个迭代定义为欧拉函数，用达到一的最小正下标定义高度，以自然对数归一化，再用每个正整数截点以下的有限计数比例定义自然密度。",
+      "hypotheses": "阈值遍历全体实数，密度断言以阈值为所选非降函数的连续点为条件。题面比值在整数 n≥2 上取值，Lean 额外纳入的两个自然数由有限差处理。",
+      "reviewer": "site-review-FRAlHWx7B9TJWDs67SE603KFf6uXhSaoQ16IrmUZtzM",
+      "scope": "覆盖 ErGr80 印本第 81 页首段的第一问。后一问研究高度比值是否向某个常数集中，再后一问研究越来越多次迭代后的最大素因子。",
+      "source_statement": "ErGr80 印本第 80 页第 9 节末段定义迭代和高度。第 81 页首段第一问原句为 “An old (and still unresolved) problem of Erdős asks whether or not f(n)/log n has a distribution function.”"
+    },
+    "dependencies": "冻结文件只导入 Mathlib，使用其欧拉函数、函数迭代、自然数下确界、实自然对数、集合基数和滤子极限。等价核对使用有限差估计与非降函数的左右极限。",
+    "domains": "高度和截点取自然数，迭代下标从一开始，归一化比值、分布值及阈值取实数。双语题面共用整数 n≥2 的定义域。",
+    "nonvacuity": "正整数大于一时欧拉函数给出更小的正整数，所以所取最小下标存在。非降实函数至多有可数个不连续点，两端的极限还约束了总质量。",
+    "preparer": "site-publication-123deedc8240eeda3ed1a2149d0cab0888e6c19a",
+    "reviewer": "site-review-FRAlHWx7B9TJWDs67SE603KFf6uXhSaoQ16IrmUZtzM",
+    "source_sha256": "967efb378f0dbb781ebd615f0a22568ca4eb6beb7d88477eaf2e48323c4148ac",
+    "target_digest": "36af157aae784620275a0b250566612fab28f0a6a8f5bf27dfc44a3d31230ace"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Erdős and Graham (1980), Section 9, printed pages 80–81. First question in the opening paragraph of page 81.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Subbarao printed the distribution question in 1972. Erdős, Granville, Pomerance and Spiro obtained a conditional normal-order result in 1990, which implies a point-mass limiting law. Plasma AI gives an unconditional formal proof of this distribution question.",
+    "revision": "123deedc8240eeda3ed1a2149d0cab0888e6c19a",
+    "sha256": "967efb378f0dbb781ebd615f0a22568ca4eb6beb7d88477eaf2e48323c4148ac"
+  },
+  "source_digest": "967efb378f0dbb781ebd615f0a22568ca4eb6beb7d88477eaf2e48323c4148ac",
+  "sources": {
+    "README.md": {
+      "sha256": "967efb378f0dbb781ebd615f0a22568ca4eb6beb7d88477eaf2e48323c4148ac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped Topology\n\nnoncomputable def e408TotientHeight (n : ℕ) : ℕ :=\n  sInf {k : ℕ | 1 ≤ k ∧ Nat.totient^[k] n = 1}\n\ndef e408HasNaturalDensity (S : Set ℕ) (a : ℝ) : Prop :=\n  Tendsto (fun N : ℕ => ((S ∩ Set.Iio N).ncard : ℝ) / (Set.Iio N).ncard) atTop (𝓝 a)\n\ndef wishpool_target_prop : Prop :=\n  ∃ F : ℝ → ℝ,\n    Monotone F ∧ Tendsto F atBot (𝓝 0) ∧ Tendsto F atTop (𝓝 1) ∧\n      ∀ t : ℝ, ContinuousAt F t →\n        e408HasNaturalDensity {n : ℕ | (e408TotientHeight n : ℝ) / Real.log n ≤ t} (F t)\n",
+    "state": "preparing",
+    "target_digest": "36af157aae784620275a0b250566612fab28f0a6a8f5bf27dfc44a3d31230ace"
+  },
+  "target_id": "proposition"
+}

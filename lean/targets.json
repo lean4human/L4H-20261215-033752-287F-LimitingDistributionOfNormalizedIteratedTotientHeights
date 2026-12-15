@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "36af157aae784620275a0b250566612fab28f0a6a8f5bf27dfc44a3d31230ace",
-      "source": {
-        "revision": "123deedc8240eeda3ed1a2149d0cab0888e6c19a",
-        "path": "README.md",
-        "sha256": "967efb378f0dbb781ebd615f0a22568ca4eb6beb7d88477eaf2e48323c4148ac",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Erdős and Graham (1980), Section 9, printed pages 80–81. First question in the opening paragraph of page 81.",
-        "prior_credit": "Erdős and Subbarao printed the distribution question in 1972. Erdős, Granville, Pomerance and Spiro obtained a conditional normal-order result in 1990, which implies a point-mass limiting law. Plasma AI gives an unconditional formal proof of this distribution question."
-      },
       "reading": {
         "en": {
           "statement": "For each integer $n\\ge 2$, let $f(n)$ be the number of iterations of Euler's totient function needed to reach one, and put $g(n)=f(n)/\\log n$. Does $g$ have a limiting distribution with respect to natural density? More precisely, is there a nondecreasing function $F\\colon\\mathbb{R}\\to\\mathbb{R}$ with limits zero at $-\\infty$ and one at $+\\infty$ such that for every real continuity point $t$ of $F$ the set $\\{n\\ge 2:g(n)\\le t\\}$ has natural density $F(t)$?",
@@ -35,7 +23,43 @@
           "title": "归一化欧拉函数迭代次数的极限分布",
           "value": "这道题问欧拉函数迭代的一个基本统计量是否具有极限分布，并将极限分布的存在性单独表述。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "φ(1)=1，正下标约定给出 f(1)=1。Lean 以空集合的自然数下确界处理 f(0)。两个对数为零的输入至多改变两个成员，密度极限不变。跳跃点的下水平集无密度要求。",
+        "correspondence": {
+          "conclusion": "存在一个非降实函数，在负无穷趋于零，在正无穷趋于一，并在每个连续点给出归一化高度下水平集的自然密度。",
+          "correspondence": "对每个阈值，两侧的下水平集最多差零和一，截点以下的计数比例差至多为 2/N。非降函数取右极限后具有同样的连续点和同样的连续点函数值，故与通常的右连续分布函数表述等价。",
+          "definitions": "将第一个迭代定义为欧拉函数，用达到一的最小正下标定义高度，以自然对数归一化，再用每个正整数截点以下的有限计数比例定义自然密度。",
+          "hypotheses": "阈值遍历全体实数，密度断言以阈值为所选非降函数的连续点为条件。题面比值在整数 n≥2 上取值，Lean 额外纳入的两个自然数由有限差处理。",
+          "reviewer": "site-review-FRAlHWx7B9TJWDs67SE603KFf6uXhSaoQ16IrmUZtzM",
+          "scope": "覆盖 ErGr80 印本第 81 页首段的第一问。后一问研究高度比值是否向某个常数集中，再后一问研究越来越多次迭代后的最大素因子。",
+          "source_statement": "ErGr80 印本第 80 页第 9 节末段定义迭代和高度。第 81 页首段第一问原句为 “An old (and still unresolved) problem of Erdős asks whether or not f(n)/log n has a distribution function.”"
+        },
+        "dependencies": "冻结文件只导入 Mathlib，使用其欧拉函数、函数迭代、自然数下确界、实自然对数、集合基数和滤子极限。等价核对使用有限差估计与非降函数的左右极限。",
+        "domains": "高度和截点取自然数，迭代下标从一开始，归一化比值、分布值及阈值取实数。双语题面共用整数 n≥2 的定义域。",
+        "evidence": {
+          "audit_sha256": "597c0b6a98b420a2fe62c9888ea6d1bd414b03b0d3891e610282ad4b854b39a4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0df02acfcc64f3c44bd166f2cb0e50034743f5a9162137bcf996b3bf75988959"
+        },
+        "nonvacuity": "正整数大于一时欧拉函数给出更小的正整数，所以所取最小下标存在。非降实函数至多有可数个不连续点，两端的极限还约束了总质量。",
+        "preparer": "site-publication-123deedc8240eeda3ed1a2149d0cab0888e6c19a",
+        "reviewer": "site-review-FRAlHWx7B9TJWDs67SE603KFf6uXhSaoQ16IrmUZtzM",
+        "source_sha256": "967efb378f0dbb781ebd615f0a22568ca4eb6beb7d88477eaf2e48323c4148ac",
+        "target_digest": "36af157aae784620275a0b250566612fab28f0a6a8f5bf27dfc44a3d31230ace"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős and Graham (1980), Section 9, printed pages 80–81. First question in the opening paragraph of page 81.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Subbarao printed the distribution question in 1972. Erdős, Granville, Pomerance and Spiro obtained a conditional normal-order result in 1990, which implies a point-mass limiting law. Plasma AI gives an unconditional formal proof of this distribution question.",
+        "revision": "123deedc8240eeda3ed1a2149d0cab0888e6c19a",
+        "sha256": "967efb378f0dbb781ebd615f0a22568ca4eb6beb7d88477eaf2e48323c4148ac"
+      },
+      "state": "ready",
+      "target_digest": "36af157aae784620275a0b250566612fab28f0a6a8f5bf27dfc44a3d31230ace"
     }
   }
 }

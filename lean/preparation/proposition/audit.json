@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "当 n=2 时一次到达一。当 n=1 时正下标约定仍给出一次，且归一化只在 n≥2 上需要实义。",
+      "clause": "iteration",
+      "conclusion": "自然数非空集合的下确界即最小元素，因此 e408TotientHeight 与题面所给最小迭代次数一致。",
+      "definitions": "Lean 的 Nat.totient^[k] 是 k 次复合，k=1 即欧拉函数，递推与原刊第 80 页相同。",
+      "dependencies": "依赖 Mathlib 的函数迭代和自然数下确界语义，以及欧拉函数在大于一时严格下降的性质。",
+      "hypotheses": "达到一须发生在正下标处。题面以普通欧拉函数为首次迭代，后续迭代沿用同一函数。",
+      "nonvacuity": "对大于一的正整数，欧拉函数的值仍为正且严格减小，所以到达一的下标集合非空。",
+      "quantifiers": "对每个整数 n≥2，在全部满足 k≥1 的自然数下标中选取第一次到达一的下标。",
+      "scope_and_credit": "迭代约定来自 ErGr80 印本第 80 页底部，第 81 页提问沿用该高度。Plasma Challenge 第 51–58 行给出同一谓词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小有效输入为二，此时比值为 1/log 2。删除或补入零和一只影响有限个计数项。",
+      "clause": "normalization",
+      "conclusion": "冻结目标对高度除以对数所得的实数取下水平集，保留原刊问句的完整统计量。",
+      "definitions": "Lean 先将自然数高度强制转换为实数，再除以 Real.log n，对应双语题面的自然对数归一化。",
+      "dependencies": "依赖实数转换与 Mathlib 的 Real.log。选用其他大于一的对数底时，阈值按固定正因子重标即可。",
+      "hypotheses": "对有效定义域 n≥2，log n 严格为正。原刊写 log n，双语稿选择自然对数作为固定约定。",
+      "nonvacuity": "每个有效输入的分子有限，分母非零，这给出遍及所有 n≥2 的实数统计量。",
+      "quantifiers": "每个整数 n≥2 都由同一公式得到实数 g(n)，所得比值再与任意实阈值 t 比较。",
+      "scope_and_credit": "ErGr80 印本第 81 页的首问用 f(n)/log n。Erdős 与 Subbarao 1972 年第 125 页第 (i) 问以 R(n) 表示同一高度。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在连续点取右极限后的值等于原值，真正的跳跃点仍是跳跃点，因此两种表述约束同一批阈值。",
+      "clause": "distribution",
+      "conclusion": "这三个条件给出两端质量零与一的分布函数。逐点取右极限可得到通常的右连续版本。",
+      "definitions": "Monotone 给出非降性，atBot 和 atTop 分别对应实数趋于负无穷和正无穷。",
+      "dependencies": "依赖非降实函数的左右极限性质和 Lean 对 Monotone、Tendsto 及实数邻域的定义。",
+      "hypotheses": "所选函数同时满足非降性及两端极限。冻稿允许在保持这些性质的前提下选取跳跃点的值。",
+      "nonvacuity": "零与一的两端极限排除常函数作为分布函数，且非降性使连续点的全称条件有实质约束。",
+      "quantifiers": "先在所有实到实的函数中存在量化一个 F，然后以同一个 F 处理所有实阈值。",
+      "scope_and_credit": "ErGr80 第 81 页第一问只要求存在分布函数。固定 Plasma Solution 第 46–50 行陈述同一存在量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若分布集中在 α，连续点约束给出 t<α 时密度零和 t>α 时密度一。跳点 α 的计数无额外要求。",
+      "clause": "continuity",
+      "conclusion": "对每个连续阈值，统计量不超过该阈值的整数集合，其自然密度必须恰等于 F 在该处的值。",
+      "definitions": "ContinuousAt F t 给出普通的逐点连续性，下水平集使用小于等于，密度值取 F t。",
+      "dependencies": "依赖实数拓扑中的 ContinuousAt 及自然密度。两个下水平集的有限差由截点计数的 2/N 界控制。",
+      "hypotheses": "密度断言的逐点前提仅为 F 在 t 连续，双语题面与 Lean 均使用这一条件。",
+      "nonvacuity": "非降函数至多有可数个跳点，因此连续阈值稠密，不能通过选择到处不连续的 F 规避密度要求。",
+      "quantifiers": "每个实数 t 都进入蕴含式，凡 t 是所选 F 的连续点，就要求相应下水平集有密度。",
+      "scope_and_credit": "对应 ErGr80 第 81 页第一问及 Plasma Challenge 第 82–86 行。密度一集合上的常数极限由相邻子问研究。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=0 时 Lean 使用总定义的商。正截点最终成立，是否计入截断端点至多造成一个计数单位的偏差。",
+      "clause": "density",
+      "conclusion": "Lean 的 Tendsto 比例表达式给出题面所述的自然密度，分子用严格小于 N 的截段计数。",
+      "definitions": "Set.Iio N 由 0 到 N−1 组成，基数恰为 N，交集的 ncard 正是其中属于 S 的元素数。",
+      "dependencies": "依赖自然数 Iio N 的基数等于 N、实数除法与 atTop 滤子。把有限个输入删去的误差趋于零。",
+      "hypotheses": "有限截段保证每个分子都是有限计数。原稿要求正截点，Lean 的极限只依赖最终的截点。",
+      "nonvacuity": "截点基数随 N 增长，定量约束有效。例如全体自然数在每个正截点的比例均为一。",
+      "quantifiers": "对给定自然数集合 S 和实数 a，比例沿自然数截点 N 趋于无穷时必须趋向 a。",
+      "scope_and_credit": "定义与同版管理详情中两种语言逐字对应，且与固定 Plasma Challenge 第 60–63 行的 HasDensity 同形。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 的 log 0 与 log 1 都为零，实数除以零取零。无论阈值是否计入这两个数，误差界相同。",
+      "clause": "finite-boundary",
+      "conclusion": "每个正截点的两种计数比例相差至多 2/N，趋于同一密度这一性质双向保持。",
+      "definitions": "Lean 在所有自然数上取 e408TotientHeight 和 Real.log 的商，稿件仅在 n≥2 上取原统计量。",
+      "dependencies": "依赖自然密度对有限对称差不变的计数估计，原刊统计量的定义沿用普通欧拉函数的迭代。",
+      "hypotheses": "比较的是相同阈值和相同正截点，且两种定义在每个 n≥2 上逐点相等。",
+      "nonvacuity": "所有 n≥2 均受原问约束，有限差论证同样适用于密度零、密度一与中间密度。",
+      "quantifiers": "对任意实阈值 t，无论怎样在零和一补定义比值，两个下水平集的差异都局限在这两个自然数。",
+      "scope_and_credit": "冻结稿英文第 13 行与中文第 35 行都明确交代补值约定。固定 Formal Conjectures 第 113–116 行记录同一边界约定。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0df02acfcc64f3c44bd166f2cb0e50034743f5a9162137bcf996b3bf75988959",
+  "repository": "lean4human/L4H-20261215-033752-287F-LimitingDistributionOfNormalizedIteratedTotientHeights",
+  "reviewer_operation": "site-review-FRAlHWx7B9TJWDs67SE603KFf6uXhSaoQ16IrmUZtzM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "已直接读 ErGr80 印本第 80 页第 9 节末段和第 81 页首段（PDF 第 76–77 页）。独立第一问的所有成分分别对应冻结稿第 5、13、31、35 行与 Target.lean 第 6–16 行。迭代下标从一开始，自然对数的换底相当于正比例变换阈值。自然数扩展只改变有限集。任一通常的分布函数满足目标的形式，任一目标见证也可取右连续版本，连续点集合和各处值保持一致。因此证明或否证该闭合目标即可回答完整第一问。同段的常数极限和最大素因子另有各自的量词。",
+  "source_digest": "967efb378f0dbb781ebd615f0a22568ca4eb6beb7d88477eaf2e48323c4148ac",
+  "target_id": "proposition"
+}
