@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-033752-287F-LimitingDistributionOfNormalizedIteratedTotientHeights",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "36af157aae784620275a0b250566612fab28f0a6a8f5bf27dfc44a3d31230ace",
+      "source": {
+        "revision": "659f0cbcf9f751acd3715ae147240ff7fe6d61f0",
+        "path": "README.md",
+        "sha256": "23b00e40ff6dcb2ca1450fe8e8d500f09f03958acd26b4d20418b3dbc6110d61",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős and Graham (1980), Section 9, printed pages 80–81. First question in the opening paragraph of page 81.",
+        "prior_credit": "Erdős and Subbarao printed the distribution question in 1972. Erdős, Granville, Pomerance and Spiro obtained a conditional normal-order result in 1990, which implies a point-mass limiting law. Plasma AI gives an unconditional formal proof of this distribution question."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 2$, let $f(n)$ be the number of iterations of Euler's totient function needed to reach one, and put $g(n)=f(n)/\\log n$. Does $g$ have a limiting distribution with respect to natural density? More precisely, is there a nondecreasing function $F\\colon\\mathbb{R}\\to\\mathbb{R}$ with limits zero at $-\\infty$ and one at $+\\infty$ such that for every real continuity point $t$ of $F$ the set $\\{n\\ge 2:g(n)\\le t\\}$ has natural density $F(t)$?",
+          "title": "Limiting distribution of normalized iterated totient heights",
+          "value": "This problem asks whether a basic statistic of Euler’s totient iterates has a limiting law. It isolates existence of the law from the separate question of concentration at one value."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 2$，令 $f(n)$ 为反复施用欧拉函数直到达到一所需的次数，并令 $g(n)=f(n)/\\log n$。问 $g$ 是否具有关于自然密度的极限分布。具体来说，是否存在非降函数 $F\\colon\\mathbb{R}\\to\\mathbb{R}$，在 $-\\infty$ 处的极限为零，在 $+\\infty$ 处的极限为一，并且对 $F$ 的每个连续点 $t$，集合 $\\{n\\ge 2:g(n)\\le t\\}$ 的自然密度都等于 $F(t)$？",
+          "title": "归一化欧拉函数迭代次数的极限分布",
+          "value": "这道题问欧拉函数迭代的一个基本统计量是否具有极限分布，并将极限分布的存在性单独表述。"
+        }
+      }
+    }
+  }
 }
